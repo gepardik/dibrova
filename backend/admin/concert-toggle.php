@@ -3,7 +3,7 @@ require_once '../config.php';
 
 // Проверяем авторизацию
 if (!isAdminLoggedIn()) {
-    header('Location: login.php');
+    header('Location: /admin/login.php');
     exit;
 }
 
@@ -28,5 +28,5 @@ if (isset($_GET['id'])) {
     }
 }
 
-header('Location: concerts.php');
+header('Location: /admin/concerts.php');
 exit; 

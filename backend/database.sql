@@ -84,3 +84,22 @@ CREATE TABLE IF NOT EXISTS videos (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (album_id) REFERENCES albums(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4; 
+
+-- Отзывы слушателей (таблица также создаётся автоматически из api/reviews-schema.php)
+CREATE TABLE IF NOT EXISTS reviews (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    author_name VARCHAR(150) NOT NULL,
+    author_note VARCHAR(255) NULL,
+    source VARCHAR(20) NOT NULL DEFAULT 'other',
+    source_url VARCHAR(500) NULL,
+    review_date DATE NULL,
+    original_lang VARCHAR(5) NOT NULL DEFAULT 'ru',
+    text_original TEXT NOT NULL,
+    text_ru TEXT NULL,
+    text_et TEXT NULL,
+    text_en TEXT NULL,
+    text_uk TEXT NULL,
+    is_published TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

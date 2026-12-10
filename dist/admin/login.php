@@ -4,7 +4,7 @@ require_once '../config.php';
 
 // Если администратор уже авторизован, перенаправляем на главную страницу админки
 if (isAdminLoggedIn()) {
-    header('Location: index.php');
+    header('Location: /admin/index.php');
     exit;
 }
 
@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($admin && password_verify($password, $admin['password_hash'])) {
                 $_SESSION['admin_logged_in'] = true;
                 $_SESSION['admin_id'] = $admin['id'];
-                header('Location: index.php');
+                header('Location: /admin/index.php');
                 exit;
             } else {
                 $error = 'Неверное имя пользователя или пароль';

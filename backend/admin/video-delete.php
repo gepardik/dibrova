@@ -3,13 +3,13 @@ require_once '../config.php';
 
 // Проверяем авторизацию
 if (!isAdminLoggedIn()) {
-    header('Location: login.php');
+    header('Location: /admin/login.php');
     exit;
 }
 
 // Проверяем параметры
 if (!isset($_GET['id']) || !isset($_GET['album_id'])) {
-    header('Location: albums.php');
+    header('Location: /admin/albums.php');
     exit;
 }
 
@@ -23,7 +23,7 @@ try {
     $stmt = $conn->prepare("DELETE FROM videos WHERE id = ? AND album_id = ?");
     $stmt->execute([$video_id, $album_id]);
     
-    header('Location: album-videos.php?id=' . $album_id);
+    header('Location: /admin/album-videos.php?id=' . $album_id);
     exit;
 } catch (PDOException $e) {
     die('Database error: ' . $e->getMessage());

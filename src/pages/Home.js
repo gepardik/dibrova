@@ -1,6 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import useSeo from '../hooks/useSeo';
+import Reviews from '../components/Reviews';
 
 const Home = () => {
   const { t } = useTranslation();
@@ -20,6 +21,7 @@ const Home = () => {
           dangerouslySetInnerHTML={{ __html: t('home.description') }}
         />
       </div>
+      <Reviews />
     </div>
   );
 };

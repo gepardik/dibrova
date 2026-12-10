@@ -3,13 +3,13 @@ require_once '../config.php';
 
 // Проверяем авторизацию
 if (!isAdminLoggedIn()) {
-    header('Location: login.php');
+    header('Location: /admin/login.php');
     exit;
 }
 
 // Проверяем ID альбома
 if (!isset($_GET['id'])) {
-    header('Location: albums.php');
+    header('Location: /admin/albums.php');
     exit;
 }
 
@@ -68,7 +68,7 @@ try {
         $conn->commit();
     }
     
-    header('Location: albums.php');
+    header('Location: /admin/albums.php');
     exit;
 } catch (PDOException $e) {
     // В случае ошибки откатываем транзакцию

@@ -3,7 +3,7 @@ require_once '../config.php';
 
 // Проверяем авторизацию
 if (!isAdminLoggedIn()) {
-    header('Location: login.php');
+    header('Location: /admin/login.php');
     exit;
 }
 
@@ -148,6 +148,11 @@ try {
                 <h3>Галерея</h3>
                 <p>Управление альбомами</p>
                 <a href="/admin/albums.php">Перейти →</a>
+            </div>
+            <div class="action-card">
+                <h3>Отзывы</h3>
+                <p>Отзывы слушателей на главной</p>
+                <a href="/admin/reviews.php">Перейти →</a>
             </div>
         </div>
     </div>

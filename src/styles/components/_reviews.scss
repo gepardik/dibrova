@@ -1,0 +1,139 @@
+@use "sass:color";
+@use "../variables" as *;
+
+.reviews {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem 3rem;
+  position: relative;
+  z-index: 1;
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 0.5rem 1.5rem 2rem;
+  }
+
+  &__title {
+    color: $color-text;
+    font-size: 2rem;
+    margin: 0 0 1.5rem;
+
+    @media (max-width: $breakpoint-mobile) {
+      font-size: 1.6rem;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+
+    @media (max-width: $breakpoint-mobile) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__more {
+    display: block;
+    margin: 2rem auto 0;
+    padding: 0.8rem 1.8rem;
+    background-color: $color-accent;
+    color: $color-white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: color.adjust($color-accent, $lightness: -8%);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+}
+
+.review-card {
+  position: relative;
+  margin: 0;
+  padding: 2rem 1.5rem 1.25rem;
+  background: $color-white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  &::before {
+    content: "\201C";
+    position: absolute;
+    top: 0.2rem;
+    left: 1rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: $color-accent;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  &__text {
+    position: relative;
+    margin: 0;
+    color: $color-text;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    font-style: italic;
+    white-space: pre-line;
+  }
+
+  &__toggle {
+    align-self: flex-start;
+    padding: 0;
+    background: none;
+    border: none;
+    color: $color-accent;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  &__lang-note {
+    color: $color-text-secondary;
+    font-size: 0.85rem;
+  }
+
+  &__author {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid $color-border;
+  }
+
+  &__name {
+    color: $color-text;
+    font-weight: 700;
+  }
+
+  &__note {
+    color: $color-text-secondary;
+    font-size: 0.9rem;
+  }
+
+  &__meta {
+    color: $color-text-secondary;
+    font-size: 0.85rem;
+
+    i {
+      margin-right: 0.35rem;
+    }
+
+    a {
+      color: $color-accent;
+    }
+  }
+}

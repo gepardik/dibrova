@@ -3,13 +3,13 @@ require_once '../config.php';
 
 // Проверяем авторизацию
 if (!isAdminLoggedIn()) {
-    header('Location: login.php');
+    header('Location: /admin/login.php');
     exit;
 }
 
 // Проверяем ID альбома
 if (!isset($_GET['id'])) {
-    header('Location: albums.php');
+    header('Location: /admin/albums.php');
     exit;
 }
 
@@ -23,7 +23,7 @@ try {
     $album = $stmt->fetch(PDO::FETCH_ASSOC);
     
     if (!$album) {
-        header('Location: albums.php');
+        header('Location: /admin/albums.php');
         exit;
     }
     
@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['photos'])) {
         }
     }
     
-    header('Location: album-photos.php?id=' . $album_id);
+    header('Location: /admin/album-photos.php?id=' . $album_id);
     exit;
 }
 

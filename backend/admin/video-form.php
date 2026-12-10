@@ -3,13 +3,13 @@ require_once '../config.php';
 
 // Проверяем авторизацию
 if (!isAdminLoggedIn()) {
-    header('Location: login.php');
+    header('Location: /admin/login.php');
     exit;
 }
 
 // Проверяем наличие album_id
 if (!isset($_GET['album_id'])) {
-    header('Location: albums.php');
+    header('Location: /admin/albums.php');
     exit;
 }
 

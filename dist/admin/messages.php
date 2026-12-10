@@ -3,7 +3,7 @@ require_once '../config.php';
 
 // Проверяем авторизацию
 if (!isAdminLoggedIn()) {
-    header('Location: login.php');
+    header('Location: /admin/login.php');
     exit;
 }
 
@@ -166,6 +166,9 @@ try {
                     <?php endif; ?>
                     <a href="mailto:<?php echo htmlspecialchars($message['email']); ?>" class="btn btn-secondary">
                         Ответить по email
+                    </a>
+                    <a href="review-form.php?from_message=<?php echo (int)$message['id']; ?>" class="btn btn-secondary">
+                        Сделать отзывом
                     </a>
                 </div>
             </div>
