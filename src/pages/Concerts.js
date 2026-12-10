@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import useSeo from '../hooks/useSeo';
 import ConcertCard from '../components/ConcertCard';
 
 const Concerts = () => {
   const { t, i18n } = useTranslation();
+  useSeo({ title: `${t('nav.concerts')} — DIBROVA`, description: t('seo.concertsDescription') });
   const [upcomingConcerts, setUpcomingConcerts] = useState([]);
   const [pastConcerts, setPastConcerts] = useState([]);
   const [loading, setLoading] = useState(true);

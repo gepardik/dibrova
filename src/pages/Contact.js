@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import useSeo from '../hooks/useSeo';
 
 const Contact = () => {
   const { t } = useTranslation();
+  useSeo({ title: `${t('nav.contact')} — DIBROVA`, description: t('seo.contactDescription') });
   const [formData, setFormData] = useState({
     name: '',
     email: '',

@@ -1,28 +1,51 @@
-name: Deploy to deploy branch
+name: Deploy to Hostinger (FTP)
+
+# Заливает содержимое папки dist/ на хостинг по FTP.
+# - загружаются только изменённые файлы;
+# - папка uploads/ (афиши, обложки, фото галереи) на сервере НЕ трогается;
+# - файлы, которых нет в dist/, на сервере не удаляются,
+#   кроме тех, что этот же action загружал раньше.
+#
+# Нужные секреты (GitHub → Settings → Secrets and variables → Actions):
+#   FTP_SERVER     — FTP-хост из hPanel (например ftp.ваш-домен или IP)
+#   FTP_USERNAME   — FTP-логин
+#   FTP_PASSWORD   — FTP-пароль
+#   FTP_SERVER_DIR — (необязательно) папка сайта на сервере, по умолчанию ./
+#                    если FTP открывается выше сайта, укажите public_html/
 
 on:
   push:
     branches:
       - main
+    paths:
+      - 'dist/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Deploy to deploy branch
-        run: |
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git config --global user.name "github-actions[bot]"
-          git checkout deploy || git checkout -b deploy
-          git reset --hard main
-          git rm -rf . --quiet
-          git checkout main -- dist
-          rsync -a dist/ .
-          rm -rf dist
-          git add .
-          git commit -m "Deploy changes" || echo "No changes to deploy"
-          git push -f origin deploy
+      - name: Upload dist/ via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          exclude: |
+            uploads
+            uploads/**
+            **/uploads/**
+            **/.DS_Store
+            **/.git*
+            **/.git*/**
+            **/node_modules/**

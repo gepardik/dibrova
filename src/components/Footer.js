@@ -4,7 +4,7 @@ const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer__content">
-        © Dibrova 2025
+        © Dibrova 2026
       </div>
     </footer>
   );

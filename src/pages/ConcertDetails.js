@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import useSeo, { concertToEvent, stripHtml, SITE_URL } from '../hooks/useSeo';
 
 const ConcertDetails = () => {
   const { id } = useParams();
@@ -89,6 +90,17 @@ const ConcertDetails = () => {
 
     fetchConcertDetails();
   }, [id, i18n.language, t]);
+
+  const concertUrl = `${SITE_URL}/concerts/${id}`;
+  useSeo(concert ? {
+    title: `${concert.title} — DIBROVA`,
+    description: [
+      `${concert.date}${concert.time ? ', ' + concert.time : ''} — ${concert.venue}.`,
+      stripHtml(concert.description)
+    ].join(' ').slice(0, 300),
+    image: concert.image || undefined,
+    jsonLd: concertToEvent(concert, concertUrl)
+  } : {});
 
   console.log('Current state:', { loading, error, concert });
 

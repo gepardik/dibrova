@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import useSeo from '../hooks/useSeo';
 import AlbumGrid from '../components/Gallery/AlbumGrid';
 import AlbumModal from '../components/Gallery/AlbumModal';
 
 const Gallery = () => {
   const { t, i18n } = useTranslation();
+  useSeo({ title: `${t('nav.gallery')} — DIBROVA`, description: t('seo.galleryDescription') });
   const [albums, setAlbums] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);

@@ -102,3 +102,14 @@ npm start
 - Украинский
 
 Переводы находятся в `src/i18n.js`. 
+
+########################################
+Процесс запуска и деплоя проекта:
+1. Локально: `npm run build` (собирает фронт в dist/ и копирует backend/admin в dist/admin),
+   затем `npm run serve` — сайт на http://localhost:8000 (база — серверная).
+   Для быстрой правки фронта без базы: `npm start` — http://localhost:3000.
+2. Коммит и push в ветку main.
+3. GitHub Actions (.github/workflows/deploy.yml) заливает dist/ на Hostinger по FTP:
+   только изменённые файлы, папку uploads/ на сервере не трогает.
+   Запустить вручную: GitHub → Actions → "Deploy to Hostinger (FTP)" → Run workflow.
+4. Внимание: API берётся из dist/api (сборка его не копирует из backend/api).

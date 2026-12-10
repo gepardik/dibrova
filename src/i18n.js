@@ -9,6 +9,13 @@ i18n
     resources: {
       en: {
         translation: {
+          seo: {
+            homeTitle: 'DIBROVA — Ukrainian folk instrument ensemble in Tallinn',
+            homeDescription: 'DIBROVA is a Ukrainian folk instrument ensemble from Tallinn: domras, bandura and guitar. Folk, classical and contemporary music. Concerts, photos, videos and contacts.',
+            concertsDescription: 'Upcoming and past concerts of the DIBROVA ensemble in Tallinn and Estonia: dates, venues and tickets.',
+            galleryDescription: 'Photos and videos from concerts and performances of the DIBROVA ensemble.',
+            contactDescription: 'Contact the DIBROVA ensemble: invitations to perform, collaboration and questions.'
+          },
           nav: {
             home: 'Home',
             concerts: 'Concerts',
@@ -21,7 +28,7 @@ i18n
           },
           home: {
             title: 'About Us',
-            description: '<p>The <strong>DIBROVA</strong> Ukrainian Folk Instrument Ensemble was founded in 2000 in Tallinn by music and singing enthusiast <strong>Lidiya Kirilyuk</strong>.</p><p>In 2010, the ensemble was led by <strong>Natalia Voronova</strong>, a graduate of the <strong>Rostov Conservatory</strong> and a five-row button accordion player, who elevated the group to a higher professional level.</p><p>Since 2023, the ensemble has been directed by <strong>Olena Duminika</strong>, a graduate of the <strong>Odesa Conservatory</strong> specializing in the domra. <strong>Olena</strong> is also the author of all <strong>DIBROVA\'s</strong> arrangements.</p><p>The ensemble\'s repertoire includes folk, classical, and contemporary music. In recent years, many professional musicians have joined <strong>DIBROVA</strong>, allowing the ensemble to perform even the most complex works of world classical music.</p><p>The ensemble is primarily composed of domras, which are the analogs of the violin, viola, and cello. A true highlight of the group is the unique Ukrainian folk instrument bandura, played by <strong>Liudmyla Gramyak</strong>, a graduate of the <strong>Lviv Music Academy</strong>.</p><p><strong>DIBROVA</strong> is a laureate of numerous Estonian festivals and competitions.</p><p>Ensemble members:</p><ul><li><strong>Olena Duminika</strong> (artistic director, domra-prima, bouzouki)</li><li><strong>Natalia Skrypnyk</strong> (domra-prima)</li><li><strong>Iryna Butkova</strong> (domra-tenor)</li><li><strong>Liudmyla Gramyak</strong> (bandura)</li><li><strong>Galina Morozova</strong> (classical guitar)</li></ul>'
+            description: '<p>The <strong>DIBROVA</strong> Ukrainian Folk Instrument Ensemble was founded in 2000 in Tallinn by music and singing enthusiast <strong>Lidiya Kirilyuk</strong>.</p><p>In 2010, the ensemble was led by <strong>Natalia Voronova</strong>, a graduate of the <strong>Rostov Conservatory</strong> and a five-row button accordion player, who elevated the group to a higher professional level.</p><p>Since 2023, the ensemble has been directed by <strong>Olena Duminika</strong>, a graduate of the <strong>Odesa Conservatory</strong> specializing in the domra. <strong>Olena</strong> is also the author of all <strong>DIBROVA\'s</strong> arrangements.</p><p>The ensemble\'s repertoire includes folk, classical, and contemporary music. In recent years, many professional musicians have joined <strong>DIBROVA</strong>, allowing the ensemble to perform even the most complex works of world classical music.</p><p>The ensemble is primarily composed of domras, which are the analogs of the violin, viola, and cello. A true highlight of the group is the unique Ukrainian folk instrument bandura, played by <strong>Liudmyla Gramyak</strong>, a graduate of the <strong>Lviv Music Academy</strong>.</p><p><strong>DIBROVA</strong> is a laureate of numerous Estonian festivals and competitions.</p><p>Ensemble members:</p><ul><li><strong>Olena Duminika</strong> (artistic director, domra-prima, bouzouki)</li><li><strong>Natalia Skrypnyk</strong> (domra-prima)</li><li><strong>Iryna Butkova</strong> (domra-tenor)</li><li><strong>Liudmyla Gramyak</strong> (bandura)</li><li><strong>Galina Morozova</strong> (classical guitar)</li><li><strong>Iryna Vinogradova</strong> (domra-prima)</li><li><strong>Ivan Ichenko</strong> (domra-bass)</li><li><strong>Oleksandr Nevsky</strong> (classical guitar)</li></ul>'
           },
           concerts: {
             title: 'Concerts',
@@ -66,6 +73,13 @@ i18n
       },
       ru: {
         translation: {
+          seo: {
+            homeTitle: 'DIBROVA — ансамбль украинских народных инструментов, Таллин',
+            homeDescription: 'DIBROVA — ансамбль украинских народных инструментов из Таллина: домры, бандура, гитара. Народная, классическая и современная музыка. Концерты, фото, видео и контакты.',
+            concertsDescription: 'Предстоящие и прошедшие концерты ансамбля DIBROVA в Таллине и Эстонии: даты, места, билеты.',
+            galleryDescription: 'Фото и видео с концертов и выступлений ансамбля DIBROVA.',
+            contactDescription: 'Связаться с ансамблем DIBROVA: приглашения на выступления, сотрудничество и вопросы.'
+          },
           nav: {
             home: 'Главная',
             concerts: 'Концерты',
@@ -78,7 +92,7 @@ i18n
           },
           home: {
             title: 'О нас',
-            description: '<p>Ансамбль украинских народных инструментов <strong>DIBROVA</strong> был создан в 2000 году в Таллине любителем музыки и пения <strong>Лидией Кирилюк</strong>.</p><p>В 2010 году руководителем ансамбля стала выпускница <strong>Ростовской консерватории</strong>, исполнительница на пятирядной гармони <strong>Наталия Воронова</strong>, которая вывела коллектив на более высокий профессиональный уровень.</p><p>С 2023 года ансамблем руководит <strong>Олена Думиника</strong>, окончившая <strong>Одесскую консерваторию</strong> по классу домры. <strong>Олена</strong> также является автором всех аранжировок ансамбля.</p><p>Репертуар <strong>DIBROVA</strong> включает произведения народной, классической и современной музыки. В последние годы к ансамблю присоединилось множество профессиональных музыкантов, благодаря чему коллектив исполняет даже самые сложные произведения мировой классики.</p><p>Основу состава ансамбля составляют домры, являющиеся аналогами скрипки, альта и виолончели. Настоящим украшением коллектива является уникальный украинский народный инструмент бандура, на котором играет выпускница <strong>Львовской музыкальной академии</strong> <strong>Людмила Грамяк</strong>.</p><p><strong>DIBROVA</strong> является лауреатом множества эстонских фестивалей и конкурсов.</p><p>Участники ансамбля:</p><ul><li><strong>Олена Думиника</strong> (художественный руководитель, домра-прима, бузуки)</li><li><strong>Наталия Скирпник</strong> (домра-прима)</li><li><strong>Ирина Буткова</strong> (домра-тенор)</li><li><strong>Людмила Грамяк</strong> (бандура)</li><li><strong>Галина Морозова</strong> (классическая гитара)</li></ul>'
+            description: '<p>Ансамбль украинских народных инструментов <strong>DIBROVA</strong> был создан в 2000 году в Таллине любителем музыки и пения <strong>Лидией Кирилюк</strong>.</p><p>В 2010 году руководителем ансамбля стала выпускница <strong>Ростовской консерватории</strong>, исполнительница на пятирядной гармони <strong>Наталия Воронова</strong>, которая вывела коллектив на более высокий профессиональный уровень.</p><p>С 2023 года ансамблем руководит <strong>Олена Думиника</strong>, окончившая <strong>Одесскую консерваторию</strong> по классу домры. <strong>Олена</strong> также является автором всех аранжировок ансамбля.</p><p>Репертуар <strong>DIBROVA</strong> включает произведения народной, классической и современной музыки. В последние годы к ансамблю присоединилось множество профессиональных музыкантов, благодаря чему коллектив исполняет даже самые сложные произведения мировой классики.</p><p>Основу состава ансамбля составляют домры, являющиеся аналогами скрипки, альта и виолончели. Настоящим украшением коллектива является уникальный украинский народный инструмент бандура, на котором играет выпускница <strong>Львовской музыкальной академии</strong> <strong>Людмила Грамяк</strong>.</p><p><strong>DIBROVA</strong> является лауреатом множества эстонских фестивалей и конкурсов.</p><p>Участники ансамбля:</p><ul><li><strong>Олена Думиника</strong> (художественный руководитель, домра-прима, бузуки)</li><li><strong>Наталия Скирпник</strong> (домра-прима)</li><li><strong>Ирина Буткова</strong> (домра-тенор)</li><li><strong>Людмила Грамяк</strong> (бандура)</li><li><strong>Галина Морозова</strong> (классическая гитара)</li><li><strong>Ирина Виноградова</strong> (домра-прима)</li><li><strong>Иван Иченко</strong> (домра-бас)</li><li><strong>Олександр Невский</strong> (классическая гитара)</li></ul>'
           },
           concerts: {
             title: 'Концерты',
@@ -123,6 +137,13 @@ i18n
       },
       et: {
         translation: {
+          seo: {
+            homeTitle: 'DIBROVA — Ukraina rahvapillide ansambel Tallinnas',
+            homeDescription: 'DIBROVA on Ukraina rahvapillide ansambel Tallinnast: domrad, bandura ja kitarr. Rahvamuusika, klassika ja kaasaegne muusika. Kontserdid, fotod, videod ja kontaktid.',
+            concertsDescription: 'Ansambli DIBROVA tulevased ja möödunud kontserdid Tallinnas ja Eestis: kuupäevad, toimumiskohad ja piletid.',
+            galleryDescription: 'Fotod ja videod ansambli DIBROVA kontsertidelt ja esinemistelt.',
+            contactDescription: 'Võta ühendust ansambliga DIBROVA: esinemiskutsed, koostöö ja küsimused.'
+          },
           nav: {
             home: 'Avaleht',
             concerts: 'Kontserdid',
@@ -135,7 +156,7 @@ i18n
           },
           home: {
             title: 'Meist',
-            description: '<p><strong>DIBROVA</strong> Ukraina rahvapillide ansambel loodi 2000. aastal Tallinnas muusika ja laulmise entusiasti <strong>Lidiya Kirilyuki</strong> poolt.</p><p>2010. aastal sai ansambli juhiks <strong>Natalia Voronova</strong>, kes on lõpetanud <strong>Rostovi Konservatooriumi</strong> ja mängib viierealist nuppakordionit. Tema juhtimisel saavutas ansambel kõrgema professionaalse taseme.</p><p>Alates 2023. aastast juhib ansamblit <strong>Olena Duminika</strong>, kes on lõpetanud <strong>Odessa Konservatooriumi</strong> domra erialal. <strong>Olena</strong> on ka kõigi <strong>DIBROVA</strong> seadetööde autor.</p><p>Ansambli repertuaar hõlmab rahvamuusikat, klassikalist ja kaasaegset muusikat. Viimastel aastatel on <strong>DIBROVA</strong>-ga liitunud mitmeid professionaalseid muusikuid, tänu kellele suudab ansambel esitada ka maailma klassika kõige keerukamaid teoseid.</p><p>Ansambli põhikoosseisu moodustavad domrad, mis on viiulite, vioolade ja tšellode analoogid. Ansambli tõeliseks pärliks on ainulaadne Ukraina rahvapill bandura, mida mängib <strong>Liudmyla Gramyak</strong>, kes on lõpetanud <strong>Lvivi Muusikaakadeemia</strong>.</p><p><strong>DIBROVA</strong> on mitmete Eesti festivalide ja konkursside laureaat.</p><p>Ansambli liikmed:</p><ul><li><strong>Olena Duminika</strong> (kunstiline juht, domra-prima, buzuk)</li><li><strong>Natalia Skrypnyk</strong> (domra-prima)</li><li><strong>Iryna Butkova</strong> (domra-tenor)</li><li><strong>Liudmyla Gramyak</strong> (bandura)</li><li><strong>Galina Morozova</strong> (klassikaline kitarr)</li></ul>'
+            description: '<p><strong>DIBROVA</strong> Ukraina rahvapillide ansambel loodi 2000. aastal Tallinnas muusika ja laulmise entusiasti <strong>Lidiya Kirilyuki</strong> poolt.</p><p>2010. aastal sai ansambli juhiks <strong>Natalia Voronova</strong>, kes on lõpetanud <strong>Rostovi Konservatooriumi</strong> ja mängib viierealist nuppakordionit. Tema juhtimisel saavutas ansambel kõrgema professionaalse taseme.</p><p>Alates 2023. aastast juhib ansamblit <strong>Olena Duminika</strong>, kes on lõpetanud <strong>Odessa Konservatooriumi</strong> domra erialal. <strong>Olena</strong> on ka kõigi <strong>DIBROVA</strong> seadetööde autor.</p><p>Ansambli repertuaar hõlmab rahvamuusikat, klassikalist ja kaasaegset muusikat. Viimastel aastatel on <strong>DIBROVA</strong>-ga liitunud mitmeid professionaalseid muusikuid, tänu kellele suudab ansambel esitada ka maailma klassika kõige keerukamaid teoseid.</p><p>Ansambli põhikoosseisu moodustavad domrad, mis on viiulite, vioolade ja tšellode analoogid. Ansambli tõeliseks pärliks on ainulaadne Ukraina rahvapill bandura, mida mängib <strong>Liudmyla Gramyak</strong>, kes on lõpetanud <strong>Lvivi Muusikaakadeemia</strong>.</p><p><strong>DIBROVA</strong> on mitmete Eesti festivalide ja konkursside laureaat.</p><p>Ansambli liikmed:</p><ul><li><strong>Olena Duminika</strong> (kunstiline juht, domra-prima, buzuk)</li><li><strong>Natalia Skrypnyk</strong> (domra-prima)</li><li><strong>Iryna Butkova</strong> (domra-tenor)</li><li><strong>Liudmyla Gramyak</strong> (bandura)</li><li><strong>Galina Morozova</strong> (klassikaline kitarr)</li><li><strong>Iryna Vinogradova</strong> (domra-prima)</li><li><strong>Ivan Ichenko</strong> (domra-bass)</li><li><strong>Oleksandr Nevsky</strong> (klassikaline kitarr)</li></ul>'
           },
           concerts: {
             title: 'Kontserdid',
@@ -180,6 +201,13 @@ i18n
       },
       uk: {
         translation: {
+          seo: {
+            homeTitle: 'DIBROVA — ансамбль українських народних інструментів, Таллінн',
+            homeDescription: 'DIBROVA — ансамбль українських народних інструментів з Таллінна: домри, бандура, гітара. Народна, класична та сучасна музика. Концерти, фото, відео та контакти.',
+            concertsDescription: 'Майбутні та минулі концерти ансамблю DIBROVA в Таллінні та Естонії: дати, місця, квитки.',
+            galleryDescription: 'Фото та відео з концертів і виступів ансамблю DIBROVA.',
+            contactDescription: 'Зв’язатися з ансамблем DIBROVA: запрошення на виступи, співпраця та запитання.'
+          },
           nav: {
             home: 'Головна',
             concerts: 'Концерти',
@@ -192,7 +220,7 @@ i18n
           },
           home: {
             title: 'Про нас',
-            description: '<p>Ансамбль українських народних інструментів <strong>DIBROVA</strong> був створений у 2000 році в Таллінні любителем музики та співу <strong>Лідією Кирилюк</strong>.</p><p>У 2010 році керівником ансамблю стала випускниця <strong>Ростовської консерваторії</strong>, виконавиця на п\'ятирядній гармоні <strong>Наталія Воронова</strong>, яка вивела колектив на вищий професійний рівень.</p><p>З 2023 року ансамблем керує <strong>Олена Думініка</strong>, яка закінчила <strong>Одеську консерваторію</strong> за спеціальністю «домра». <strong>Олена</strong> також є авторкою всіх аранжувань ансамблю.</p><p>Репертуар <strong>DIBROVA</strong> включає твори народної, класичної та сучасної музики. В останні роки до ансамблю приєдналося багато професійних музикантів, завдяки чому колектив виконує навіть найскладніші твори світової класики.</p><p>Основу складу ансамблю становлять домри, які є аналогами скрипки, альта та віолончелі. Справжньою окрасою колективу є унікальний український народний інструмент бандура, на якій грає випускниця <strong>Львівської музичної академії</strong> <strong>Людмила Грам\'як</strong>.</p><p><strong>DIBROVA</strong> є лауреатом багатьох естонських фестивалів і конкурсів.</p><p>Учасники ансамблю:</p><ul><li><strong>Олена Думініка</strong> (художній керівник, домра-прима, бузукі)</li><li><strong>Наталія Скрипник</strong> (домра-прима)</li><li><strong>Ірина Буткова</strong> (домра-тенор)</li><li><strong>Людмила Грам\'як</strong> (бандура)</li><li><strong>Галина Морозова</strong> (класична гітара)</li></ul>'
+            description: '<p>Ансамбль українських народних інструментів <strong>DIBROVA</strong> був створений у 2000 році в Таллінні любителем музики та співу <strong>Лідією Кирилюк</strong>.</p><p>У 2010 році керівником ансамблю стала випускниця <strong>Ростовської консерваторії</strong>, виконавиця на п\'ятирядній гармоні <strong>Наталія Воронова</strong>, яка вивела колектив на вищий професійний рівень.</p><p>З 2023 року ансамблем керує <strong>Олена Думініка</strong>, яка закінчила <strong>Одеську консерваторію</strong> за спеціальністю «домра». <strong>Олена</strong> також є авторкою всіх аранжувань ансамблю.</p><p>Репертуар <strong>DIBROVA</strong> включає твори народної, класичної та сучасної музики. В останні роки до ансамблю приєдналося багато професійних музикантів, завдяки чому колектив виконує навіть найскладніші твори світової класики.</p><p>Основу складу ансамблю становлять домри, які є аналогами скрипки, альта та віолончелі. Справжньою окрасою колективу є унікальний український народний інструмент бандура, на якій грає випускниця <strong>Львівської музичної академії</strong> <strong>Людмила Грам\'як</strong>.</p><p><strong>DIBROVA</strong> є лауреатом багатьох естонських фестивалів і конкурсів.</p><p>Учасники ансамблю:</p><ul><li><strong>Олена Думініка</strong> (художній керівник, домра-прима, бузукі)</li><li><strong>Наталія Скрипник</strong> (домра-прима)</li><li><strong>Ірина Буткова</strong> (домра-тенор)</li><li><strong>Людмила Грам\'як</strong> (бандура)</li><li><strong>Галина Морозова</strong> (класична гітара)</li><li><strong>Ірина Виноградова</strong> (домра-прима)</li><li><strong>Іван Іченко</strong> (домра-бас)</li><li><strong>Олександр Невський</strong> (класична гітара)</li></ul>'
           },
           concerts: {
             title: 'Концерти',
@@ -241,5 +269,14 @@ i18n
       escapeValue: false
     }
   });
+
+// Атрибут lang у <html> — по текущему языку сайта (важно для поисковиков)
+const setHtmlLang = (lng) => {
+  if (lng && typeof document !== 'undefined') {
+    document.documentElement.lang = lng.split('-')[0];
+  }
+};
+setHtmlLang(i18n.resolvedLanguage || i18n.language);
+i18n.on('languageChanged', setHtmlLang);
 
 export default i18n; 
