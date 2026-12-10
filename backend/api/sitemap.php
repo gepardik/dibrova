@@ -2,7 +2,10 @@
 // Карта сайта для поисковиков: https://dibrova.ee/sitemap.xml
 // Все страницы на 4 языках (?lng=xx) со ссылками hreflang друг на друга,
 // плюс страницы всех активных концертов из базы.
+// config.php выводит лишний пробел в конце файла, а XML должен начинаться с первого символа
+ob_start();
 require_once '../config.php';
+ob_end_clean();
 
 header('Content-Type: application/xml; charset=utf-8');
 
