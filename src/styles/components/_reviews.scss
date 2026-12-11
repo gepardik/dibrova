@@ -2,7 +2,8 @@
 @use "../variables" as *;
 
 .reviews {
-  max-width: 1200px;
+  // По ширине колонки текста на главной (800px + поля)
+  max-width: calc(800px + 4rem);
   margin: 0 auto;
   padding: 1rem 2rem 3rem;
   position: relative;
@@ -24,7 +25,8 @@
 
   &__list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    // auto-fit: если отзыв один, он занимает всю ширину
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.5rem;
     align-items: start;
 
@@ -88,6 +90,29 @@
     line-height: 1.6;
     font-style: italic;
     white-space: pre-line;
+
+    &--clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  &__more {
+    align-self: flex-start;
+    margin-top: -0.4rem;
+    padding: 0;
+    background: none;
+    border: none;
+    color: $color-accent;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   &__toggle {

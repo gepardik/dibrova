@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const PAGE_SIZE = 3;
@@ -16,14 +16,45 @@ const SOURCE_ICONS = {
 const ReviewCard = ({ review, lang }) => {
   const { t } = useTranslation();
   const [showOriginal, setShowOriginal] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [isLong, setIsLong] = useState(false);
+  const textRef = useRef(null);
 
   const isForeign = review.originalLang !== lang;
   const text = showOriginal ? review.originalText : review.text;
   const iconClass = SOURCE_ICONS[review.source] || SOURCE_ICONS.other;
 
+  // Длинный отзыв обрезается до нескольких строк; кнопка появляется, только если текст не помещается
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el) return undefined;
+    const check = () => {
+      if (!expanded) setIsLong(el.scrollHeight > el.clientHeight + 2);
+    };
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, [text, expanded]);
+
   return (
     <figure className="review-card">
-      <blockquote className="review-card__text">{text}</blockquote>
+      <blockquote
+        ref={textRef}
+        className={`review-card__text${expanded ? '' : ' review-card__text--clamped'}`}
+      >
+        {text}
+      </blockquote>
+
+      {(isLong || expanded) && (
+        <button
+          type="button"
+          className="review-card__more"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+        >
+          {expanded ? t('reviews.showLess') : t('reviews.readMore')}
+        </button>
+      )}
 
       {isForeign && review.isTranslated && (
         <button

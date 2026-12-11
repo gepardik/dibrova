@@ -14,6 +14,8 @@ i18n
           },
           reviews: {
             title: 'What our listeners say',
+            readMore: 'Read more',
+            showLess: 'Show less',
             showMore: 'More reviews',
             showOriginal: 'Show original',
             showTranslation: 'Show translation',
@@ -107,6 +109,8 @@ i18n
           },
           reviews: {
             title: 'Отзывы слушателей',
+            readMore: 'Читать полностью',
+            showLess: 'Свернуть',
             showMore: 'Ещё отзывы',
             showOriginal: 'Показать оригинал',
             showTranslation: 'Показать перевод',
@@ -200,6 +204,8 @@ i18n
           },
           reviews: {
             title: 'Kuulajate tagasiside',
+            readMore: 'Loe edasi',
+            showLess: 'Näita vähem',
             showMore: 'Veel tagasisidet',
             showOriginal: 'Näita originaali',
             showTranslation: 'Näita tõlget',
@@ -293,6 +299,8 @@ i18n
           },
           reviews: {
             title: 'Відгуки слухачів',
+            readMore: 'Читати повністю',
+            showLess: 'Згорнути',
             showMore: 'Більше відгуків',
             showOriginal: 'Показати оригінал',
             showTranslation: 'Показати переклад',
