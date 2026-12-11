@@ -7,12 +7,37 @@
     min-height: 400px;
     overflow: hidden;
     position: relative;
+
+    // На телефоне и планшете блок по высоте фото, без пустого места под ним
+    @media (max-width: $breakpoint-tablet) {
+      min-height: 0;
+    }
   }
 
   &__hero-image {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  // Название ансамбля — главный заголовок страницы (h1)
+  &__heading {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto 0.75rem;
+    font-family: 'PT Sans', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    color: $color-text;
+    line-height: 1.4;
+
+    @media (max-width: $breakpoint-mobile) {
+      font-size: 0.95rem;
+    }
   }
 
   &__content {
@@ -28,6 +53,9 @@
   }
 
   &__title {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
     color: $color-text;
     font-size: 2.5rem;
     margin-bottom: 1.5rem;
@@ -57,8 +85,12 @@
       display: inline-block;
       margin-top: 0.15rem;
       color: $color-text-secondary;
-      font-size: 0.9rem;
+      font-size: 1rem;
       line-height: 1.4;
+
+      @media (max-width: $breakpoint-mobile) {
+        font-size: 0.9rem;
+      }
     }
   }
 
@@ -70,3 +102,7 @@
     z-index: 0;
   }
 } 
+// Фото всегда поверх декоративного листа (на телефоне блок фото стал ниже, и лист заходил на него)
+.home .home__hero {
+  z-index: 2;
+}

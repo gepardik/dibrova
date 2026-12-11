@@ -14,7 +14,8 @@ const Home = () => {
       </div>
       <img src="/images/oak_leafe.svg" alt="" className="home__background-leaf" aria-hidden="true" />
       <div className="home__content">
-        <h1 className="home__title" translate='no'>{t('home.title')}</h1>
+        <h1 className="home__heading" translate="no">{t('home.heading')}</h1>
+        <h2 className="home__title" translate='no'>{t('home.title')}</h2>
         <div 
           translate="no"
           className="home__description"

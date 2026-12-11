@@ -1,0 +1,181 @@
+@use "sass:color";
+@use "../variables" as *;
+
+.concerts__upcoming {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.upcoming-concert {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) 1fr;
+  gap: 2rem;
+  align-items: start;
+  padding: 1.75rem;
+  background: $color-white;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  &__poster {
+    display: block;
+
+    @media (max-width: $breakpoint-tablet) {
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  &__date {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: $color-accent;
+  }
+
+  &__day {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+
+    @media (max-width: $breakpoint-mobile) {
+      font-size: 2.8rem;
+    }
+  }
+
+  &__month {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  &__weekday {
+    font-size: 1rem;
+    font-weight: 400;
+    color: $color-text-secondary;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.6rem;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+    hyphens: auto;
+
+    @media (max-width: $breakpoint-mobile) {
+      font-size: 1.3rem;
+    }
+
+    a {
+      color: $color-text;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+
+  &__venue,
+  &__price {
+    margin: 0;
+    color: $color-text;
+    font-size: 1.05rem;
+    line-height: 1.4;
+
+    i {
+      width: 1.2rem;
+      margin-right: 0.5rem;
+      color: $color-accent;
+      text-align: center;
+    }
+  }
+
+  &__description {
+    margin: 0;
+    color: $color-text-secondary;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  &__button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid $color-accent;
+    border-radius: 4px;
+    color: $color-accent;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover {
+      background-color: $color-accent;
+      color: $color-white;
+    }
+
+    &--primary {
+      background-color: $color-accent;
+      color: $color-white;
+
+      &:hover {
+        background-color: color.adjust($color-accent, $lightness: -8%);
+        border-color: color.adjust($color-accent, $lightness: -8%);
+      }
+    }
+  }
+}
+
+.concerts__empty-follow {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+
+  a {
+    color: $color-white;
+  }
+}
+
+// Прошедшие концерты: на узких карточках длинные слова переносятся, а не вылезают за край
+.concerts__grid .concert-card__title {
+  overflow-wrap: break-word;
+  hyphens: auto;
+
+  @media (max-width: $breakpoint-mobile) {
+    font-size: 1.05rem;
+  }
+}

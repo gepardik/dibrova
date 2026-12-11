@@ -74,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                 image_path as image
             FROM concerts 
             WHERE date >= ? AND is_active = TRUE
-            ORDER BY date ASC
+            ORDER BY concerts.date ASC, concerts.time ASC
         ");
         $upcomingStmt->execute([$currentDate]);
         $upcomingConcerts = $upcomingStmt->fetchAll(PDO::FETCH_ASSOC);
@@ -107,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                 image_path as image
             FROM concerts 
             WHERE date < ? AND is_active = TRUE
-            ORDER BY date DESC
+            ORDER BY concerts.date DESC, concerts.time DESC
         ");
         $pastStmt->execute([$currentDate]);
         $pastConcerts = $pastStmt->fetchAll(PDO::FETCH_ASSOC);

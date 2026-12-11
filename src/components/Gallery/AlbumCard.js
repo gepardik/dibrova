@@ -29,8 +29,10 @@ const AlbumCard = ({ album, onClick }) => {
         <h3 className="album-card__title">{album.title}</h3>
         <div className="album-card__info">
           <span className="album-card__count">
-            {t('gallery.photos')}: {photosCount}
-            {videosCount > 0 && ` • ${t('gallery.videos')}: ${videosCount}`}
+            {[
+              photosCount > 0 && `${t('gallery.photos')}: ${photosCount}`,
+              videosCount > 0 && `${t('gallery.videos')}: ${videosCount}`
+            ].filter(Boolean).join(' • ')}
           </span>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import useSeo, { concertToEvent, stripHtml, SITE_URL } from '../hooks/useSeo';
+import useSeo, { concertToEvent, stripHtml, formatPrice, SITE_URL } from '../hooks/useSeo';
 
 const ConcertDetails = () => {
   const { id } = useParams();
@@ -170,7 +170,7 @@ const ConcertDetails = () => {
             </p>
             {concert.price && (
               <p className="concert-details__price">
-                <strong>{t('concerts.price')}:</strong> {concert.price !== '0' ? `${concert.price} €` : `${t('concerts.free')}`}
+                <strong>{t('concerts.price')}:</strong> {formatPrice(concert.price, t('concerts.free'))}
               </p>
             )}
           </div>
@@ -179,7 +179,7 @@ const ConcertDetails = () => {
         {concert.description && (
             <div 
               className="concert-details__description"
-              dangerouslySetInnerHTML={{ __html: concert.description }}
+              dangerouslySetInnerHTML={{ __html: concert.description.replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>') }}
             />
           )}
 

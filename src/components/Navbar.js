@@ -28,7 +28,7 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar__container">
-        <button className="navbar__mobile-toggle" onClick={toggleMenu}>
+        <button className="navbar__mobile-toggle" onClick={toggleMenu} aria-label="Menu" aria-expanded={isMenuOpen}>
           <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
         </button>
 
@@ -59,18 +59,17 @@ const Navbar = () => {
         </div>
 
         <div className={`navbar__social ${isMenuOpen ? 'active' : ''}`}>
-          <a href="https://www.facebook.com/profile.php?id=100095216659393" 
-             target="_blank" 
+          <a href="https://www.facebook.com/profile.php?id=100095216659393"
+             target="_blank"
              rel="noopener noreferrer"
-             title="Facebook">
+             title="Facebook"
+             aria-label="Facebook">
             <i className="fab fa-facebook-f"></i>
           </a>
-          <a href="#" 
-             target="_blank" 
-             rel="noopener noreferrer"
-             title="Instagram">
+          {/* Instagram: вернуть, когда будет адрес профиля
+          <a href="https://www.instagram.com/..." target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
             <i className="fab fa-instagram"></i>
-          </a>
+          </a> */}
         </div>
       </div>
     </nav>

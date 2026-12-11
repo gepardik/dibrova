@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSeo from '../hooks/useSeo';
 import ConcertCard from '../components/ConcertCard';
+import UpcomingConcert from '../components/UpcomingConcert';
+
+const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=100095216659393';
 
 const Concerts = () => {
   const { t, i18n } = useTranslation();
@@ -63,13 +66,20 @@ const Concerts = () => {
 
       <div className="concerts__content">
         {activeTab === 'upcoming' ? (
-          <div className="concerts__grid">
+          <div className="concerts__upcoming">
             {upcomingConcerts.length > 0 ? (
               upcomingConcerts.map((concert) => (
-                <ConcertCard key={concert.id} concert={concert} />
+                <UpcomingConcert key={concert.id} concert={concert} />
               ))
             ) : (
-              <p className="concerts__empty">{t('concerts.noUpcoming')}</p>
+              <p className="concerts__empty">
+                {t('concerts.noUpcoming')}
+                <span className="concerts__empty-follow">
+                  <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+                    {t('concerts.followFacebook')}
+                  </a>
+                </span>
+              </p>
             )}
           </div>
         ) : (

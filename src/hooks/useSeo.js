@@ -4,8 +4,16 @@ export const SITE_URL = 'https://dibrova.ee';
 
 const absUrl = (path) => new URL(path, SITE_URL + '/').href;
 
+// Цена из админки: "15" → "15 €", "0" → «бесплатно», а готовый текст ("15,70 € – 26,10 €") — как есть
+export const formatPrice = (price, freeLabel) => {
+  const value = String(price ?? '').trim();
+  if (!value) return null;
+  if (value === '0') return freeLabel;
+  return /^\d+([.,]\d+)?$/.test(value) ? `${value} €` : value;
+};
+
 export const stripHtml = (html = '') =>
-  String(html).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  String(html).replace(/<[^>]*>/g, ' ').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
 
 const setMeta = (attr, key, content) => {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
