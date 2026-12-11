@@ -92,14 +92,14 @@ const ConcertDetails = () => {
   }, [id, i18n.language, t]);
 
   const concertUrl = `${SITE_URL}/concerts/${id}`;
+  const concertSummary = concert
+    ? `${concert.title}. DIBROVA — ${concert.date}${concert.time ? ', ' + concert.time : ''}, ${concert.venue}.`
+    : '';
   useSeo(concert ? {
     title: `${concert.title} — DIBROVA`,
-    description: [
-      `${concert.date}${concert.time ? ', ' + concert.time : ''} — ${concert.venue}.`,
-      stripHtml(concert.description)
-    ].join(' ').slice(0, 300),
+    description: [concertSummary, stripHtml(concert.description)].join(' ').trim().slice(0, 300),
     image: concert.image || undefined,
-    jsonLd: concertToEvent(concert, concertUrl)
+    jsonLd: concertToEvent(concert, concertUrl, concertSummary)
   } : {});
 
   console.log('Current state:', { loading, error, concert });

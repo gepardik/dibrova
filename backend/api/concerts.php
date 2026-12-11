@@ -29,7 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
                     price,
                     ticket_link as ticketLink,
                     CONCAT('/', image_path) as image,
-                    is_active
+                    is_active,
+                    DATE_FORMAT(created_at, '%Y-%m-%d') as createdAt
                 FROM concerts 
                 WHERE id = ? AND is_active = TRUE
             ");

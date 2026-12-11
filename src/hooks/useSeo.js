@@ -64,7 +64,7 @@ const tallinnOffset = (y, m, d) => {
 };
 
 /** Концерт из API → разметка schema.org MusicEvent для Google */
-export const concertToEvent = (concert, pageUrl) => {
+export const concertToEvent = (concert, pageUrl, fallbackDescription = '') => {
   const [d, m, y] = String(concert.date || '').split('.');
   if (!y) return null;
   const time = concert.time || '00:00';
@@ -74,6 +74,8 @@ export const concertToEvent = (concert, pageUrl) => {
     '@type': 'MusicEvent',
     name: concert.title,
     startDate: `${y}-${m}-${d}T${time}:00${tallinnOffset(y, m, d)}`,
+    // Время окончания неизвестно — указываем день окончания (концерт заканчивается в тот же день)
+    endDate: `${y}-${m}-${d}`,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
@@ -90,14 +92,17 @@ export const concertToEvent = (concert, pageUrl) => {
     url: pageUrl
   };
 
-  if (concert.description) event.description = stripHtml(concert.description).slice(0, 500);
+  const description = stripHtml(concert.description) || fallbackDescription;
+  if (description) event.description = description.slice(0, 500);
   if (concert.image) event.image = [absUrl(concert.image)];
 
   if (concert.ticketLink || concert.price) {
     const offer = {
       '@type': 'Offer',
       url: concert.ticketLink || pageUrl,
-      availability: 'https://schema.org/InStock'
+      availability: 'https://schema.org/InStock',
+      // Билеты доступны с момента публикации концерта на сайте
+      validFrom: concert.createdAt || `${y}-${m}-${d}`
     };
     const priceText = String(concert.price || '');
     const num = priceText.replace(',', '.').match(/\d+(\.\d+)?/);
