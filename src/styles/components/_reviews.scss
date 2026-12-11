@@ -33,6 +33,11 @@
     @media (max-width: $breakpoint-mobile) {
       grid-template-columns: 1fr;
     }
+
+    // Если в последнем ряду карточка осталась одна (1, 3, 5… отзывов) — она во всю ширину
+    > .review-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
 
   &__more {

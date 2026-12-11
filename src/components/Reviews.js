@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-const PAGE_SIZE = 3;
+// Чётное число, чтобы ряды по две карточки были полными
+const PAGE_SIZE = 4;
 
 const SOURCE_ICONS = {
   facebook: 'fa-brands fa-facebook',
