@@ -48,6 +48,18 @@
     p {
       margin-bottom: 1rem;
     }
+
+    li {
+      margin-bottom: 0.6rem;
+    }
+
+    li small {
+      display: inline-block;
+      margin-top: 0.15rem;
+      color: $color-text-secondary;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
   }
 
   &__background-leaf {
