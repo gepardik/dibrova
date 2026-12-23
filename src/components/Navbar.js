@@ -66,6 +66,13 @@ const Navbar = () => {
              aria-label="Facebook">
             <i className="fab fa-facebook-f"></i>
           </a>
+          <a href="https://www.youtube.com/@dibrova_tallinn"
+             target="_blank"
+             rel="noopener noreferrer"
+             title="YouTube"
+             aria-label="YouTube">
+            <i className="fab fa-youtube"></i>
+          </a>
           {/* Instagram: вернуть, когда будет адрес профиля
           <a href="https://www.instagram.com/..." target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
             <i className="fab fa-instagram"></i>
