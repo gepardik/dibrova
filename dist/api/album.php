@@ -58,7 +58,7 @@ try {
         SELECT 
             id,
             youtube_id,
-            title_' . $lang . ' as title
+            COALESCE(NULLIF(title_' . $lang . ', \'\'), title_en) as title
         FROM videos 
         WHERE album_id = ?
         ORDER BY position ASC, created_at DESC

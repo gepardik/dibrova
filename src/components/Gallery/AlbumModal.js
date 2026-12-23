@@ -5,7 +5,8 @@ import PhotoSwipeLightbox from 'photoswipe/lightbox';
 import 'photoswipe/style.css';
 
 const AlbumModal = ({ album, onClose }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language.split('-')[0];
   const [albumData, setAlbumData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -18,7 +19,7 @@ const AlbumModal = ({ album, onClose }) => {
     if (album?.id) {
       fetchAlbumContent();
     }
-  }, [album?.id]);
+  }, [album?.id, lang]);
 
   useEffect(() => {
     if (!albumData?.photos) return;
@@ -94,7 +95,7 @@ const AlbumModal = ({ album, onClose }) => {
   const fetchAlbumContent = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`/api/album.php?id=${album.id}`);
+      const response = await fetch(`/api/album.php?id=${album.id}&lang=${lang}`);
       if (!response.ok) throw new Error('Failed to fetch album content');
       const data = await response.json();
       setAlbumData(data);
@@ -166,6 +167,9 @@ const AlbumModal = ({ album, onClose }) => {
                     />
                     <div className="album-modal__video-play">▶</div>
                   </div>
+                  {video.title && (
+                    <div className="album-modal__video-title">{video.title}</div>
+                  )}
                 </div>
               ))}
             </div>

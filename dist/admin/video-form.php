@@ -57,8 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'title_et' => $_POST['title_et'],
             'title_en' => $_POST['title_en'],
             'title_uk' => $_POST['title_uk'],
-            'position' => $_POST['position'],
-            'created_at' => date('Y-m-d H:i:s')
+            'position' => $_POST['position']
         ];
 
         if ($isEdit) {
@@ -72,6 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 WHERE id = :id AND album_id = :album_id";
             $params['id'] = $video['id'];
         } else {
+            $params['created_at'] = date('Y-m-d H:i:s');
             $sql = "INSERT INTO videos (
                 album_id, youtube_id,
                 title_ru, title_et, title_en, title_uk,
@@ -85,6 +85,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $stmt = $conn->prepare($sql);
         $stmt->execute($params);
+
+        if ($isEdit) {
+            header('Location: /admin/album-videos.php?id=' . $video['album_id']);
+            exit;
+        }
 
         $success = 'Видео успешно ' . ($isEdit ? 'обновлено' : 'добавлено');
         if (!$isEdit) {

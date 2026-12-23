@@ -41,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $title_en = $_POST['title_en'] ?? '';
     $title_uk = $_POST['title_uk'] ?? '';
     $title_ru = $_POST['title_ru'] ?? '';
+    $title_et = $_POST['title_et'] ?? '';
     
     // Извлекаем ID видео из URL YouTube
     $video_id = '';
@@ -58,10 +59,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             // Сохраняем видео
             $stmt = $conn->prepare("
-                INSERT INTO videos (album_id, youtube_id, title_en, title_uk, title_ru, position, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, NOW())
+                INSERT INTO videos (album_id, youtube_id, title_en, title_uk, title_ru, title_et, position, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, NOW())
             ");
-            $stmt->execute([$album_id, $video_id, $title_en, $title_uk, $title_ru, $position]);
+            $stmt->execute([$album_id, $video_id, $title_en, $title_uk, $title_ru, $title_et, $position]);
             
             header('Location: /admin/album-videos.php?id=' . $album_id);
             exit;
@@ -220,6 +221,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <h3><?php echo htmlspecialchars($video['title_ru']); ?></h3>
                         <div class="video-actions">
                             <a href="https://www.youtube.com/watch?v=<?php echo htmlspecialchars($video['youtube_id']); ?>" target="_blank" class="btn">Смотреть</a>
+                            <a href="/admin/video-form.php?id=<?php echo $video['id']; ?>&album_id=<?php echo $album_id; ?>" class="btn">Изменить</a>
                             <a href="/admin/video-delete.php?id=<?php echo $video['id']; ?>&album_id=<?php echo $album_id; ?>" 
                                class="btn btn-danger" 
                                onclick="return confirm('Вы уверены, что хотите удалить это видео?');">Удалить</a>

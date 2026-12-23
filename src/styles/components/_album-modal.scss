@@ -101,10 +101,11 @@
     cursor: pointer;
     border-radius: 8px;
     overflow: hidden;
-    background: #000;
+    background: #1f2523;
 
     &-thumbnail {
       position: relative;
+      overflow: hidden;
       padding-bottom: 56.25%; // 16:9 aspect ratio
       
       img {
@@ -133,6 +134,14 @@
       color: white;
       font-size: 24px;
       transition: all 0.3s ease;
+    }
+
+    &-title {
+      padding: 0.75rem 1rem 1rem;
+      color: white;
+      font-size: 1rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
     }
 
     &:hover {
